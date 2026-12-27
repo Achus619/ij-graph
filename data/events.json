@@ -106,6 +106,203 @@
       ],
       "description": "Shylock offers the loan gratis on a merry bond — a pound of Antonio's fair flesh on forfeit; Antonio seals to it and they go to the notary",
       "kind": "pact"
+    },
+    {
+      "id": "mov-e0010",
+      "seq": 4.0,
+      "label": "II.i",
+      "kind": "scene",
+      "characters": [
+        "portia",
+        "morocco"
+      ],
+      "description": "The Prince of Morocco arrives at Belmont in state; Portia receives him and leads him toward the caskets after dinner"
+    },
+    {
+      "id": "mov-e0011",
+      "seq": 5.0,
+      "label": "II.ii",
+      "kind": "scene",
+      "characters": [
+        "launcelet",
+        "old-gobbo"
+      ],
+      "description": "Launcelet, conscience fighting the fiend, resolves to run from the Jew his master; his sand-blind father knows him not, till truth will out"
+    },
+    {
+      "id": "mov-e0012",
+      "seq": 5.1,
+      "label": "II.ii",
+      "kind": "pact",
+      "characters": [
+        "bassanio",
+        "launcelet",
+        "old-gobbo"
+      ],
+      "description": "Bassanio, told Shylock spoke with him this day and preferred his man away, takes Launcelet into his service with a finer livery"
+    },
+    {
+      "id": "mov-e0013",
+      "seq": 5.2,
+      "label": "II.ii",
+      "kind": "scene",
+      "characters": [
+        "bassanio",
+        "leonardo"
+      ],
+      "description": "Bassanio sends Leonardo to bestow his purchases and prepare tonight's feast"
+    },
+    {
+      "id": "mov-e0014",
+      "seq": 5.3,
+      "label": "II.ii",
+      "kind": "pact",
+      "characters": [
+        "bassanio",
+        "gratiano"
+      ],
+      "description": "Gratiano begs passage to Belmont; Bassanio grants it, warning him to allay his wild spirit lest he lose Bassanio his hopes"
+    },
+    {
+      "id": "mov-e0015",
+      "seq": 6.0,
+      "label": "II.iii",
+      "kind": "scene",
+      "characters": [
+        "jessica",
+        "launcelet"
+      ],
+      "description": "Launcelet takes leave of Jessica; she gives him a ducat and a letter to carry secretly to Lorenzo"
+    },
+    {
+      "id": "mov-e0016",
+      "seq": 7.0,
+      "label": "II.iv",
+      "kind": "scene",
+      "characters": [
+        "gratiano",
+        "lorenzo",
+        "salarino",
+        "solanio"
+      ],
+      "description": "The masque is plotted: disguises at Lorenzo's lodging, torch-bearers wanted, all within two hours"
+    },
+    {
+      "id": "mov-e0017",
+      "seq": 7.1,
+      "label": "II.iv",
+      "kind": "correspondence",
+      "characters": [
+        "lorenzo",
+        "launcelet",
+        "jessica"
+      ],
+      "description": "Launcelet delivers Jessica's letter: how Lorenzo shall take her from her father's house, with what gold and jewels, and in what page's suit; Lorenzo sends back he will not fail her"
+    },
+    {
+      "id": "mov-e0018",
+      "seq": 7.2,
+      "label": "II.iv",
+      "kind": "report",
+      "characters": [
+        "bassanio",
+        "shylock"
+      ],
+      "description": "Launcelet is dispatched to bid the Jew sup tonight with Bassanio and his company"
+    },
+    {
+      "id": "mov-e0019",
+      "seq": 8.0,
+      "label": "II.v",
+      "kind": "scene",
+      "characters": [
+        "shylock",
+        "launcelet",
+        "jessica"
+      ],
+      "description": "Shylock, bid forth to supper, gives Jessica the keys and charges her to bar the house against the masques; he dreamt of money-bags tonight"
+    },
+    {
+      "id": "mov-e0020",
+      "seq": 9.0,
+      "label": "II.vi",
+      "kind": "scene",
+      "characters": [
+        "gratiano",
+        "salarino",
+        "lorenzo",
+        "jessica"
+      ],
+      "description": "The masquers meet; Jessica above, in boy's clothes, gilds herself with ducats and descends to be Lorenzo's torch-bearer"
+    },
+    {
+      "id": "mov-e0021",
+      "seq": 9.1,
+      "label": "II.vi",
+      "kind": "scene",
+      "characters": [
+        "antonio",
+        "gratiano"
+      ],
+      "description": "Antonio calls off the masque - the wind is come about, Bassanio presently goes aboard; he had sent twenty to seek Gratiano"
+    },
+    {
+      "id": "mov-e0022",
+      "seq": 10.0,
+      "label": "II.vii",
+      "kind": "game",
+      "characters": [
+        "portia",
+        "morocco"
+      ],
+      "description": "Morocco hazards the caskets and chooses gold: a carrion Death within, and his suit is cold"
+    },
+    {
+      "id": "mov-e0023",
+      "seq": 11.0,
+      "label": "II.viii",
+      "kind": "report",
+      "characters": [
+        "salarino",
+        "solanio",
+        "bassanio",
+        "gratiano"
+      ],
+      "description": "Salarino and Solanio trade news: Bassanio under sail with Gratiano; the Duke searched his ship too late; Lorenzo and Jessica seen in a gondola; Shylock crying his daughter and his ducats through the streets"
+    },
+    {
+      "id": "mov-e0024",
+      "seq": 11.1,
+      "label": "II.viii",
+      "kind": "recollection",
+      "characters": [
+        "antonio",
+        "bassanio"
+      ],
+      "description": "Salarino recalls Antonio's tearful parting from Bassanio - keep the Jew's bond out of mind of love - as word comes of a Venetian vessel richly fraught, miscarried in the narrow seas"
+    },
+    {
+      "id": "mov-e0025",
+      "seq": 12.0,
+      "label": "II.ix",
+      "kind": "game",
+      "characters": [
+        "portia",
+        "arragon"
+      ],
+      "description": "Arragon, scorning what many men desire, chooses silver and wins the portrait of a blinking idiot"
+    },
+    {
+      "id": "mov-e0026",
+      "seq": 12.1,
+      "label": "II.ix",
+      "kind": "report",
+      "characters": [
+        "portia",
+        "nerissa",
+        "bassanio"
+      ],
+      "description": "A messenger announces a young Venetian, so likely an ambassador of love, come before his lord; Nerissa: 'Bassanio, Lord Love, if thy will it be!'"
     }
   ]
 }

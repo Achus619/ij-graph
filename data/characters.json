@@ -1,15 +1,100 @@
 {
   "characters": [
-    { "id": "antonio", "name": "Antonio", "aliases": [], "note": "A merchant of Venice; his fortunes are all at sea" },
-    { "id": "salarino", "name": "Salarino", "aliases": [], "note": "Friend to Antonio and Bassanio" },
-    { "id": "solanio", "name": "Solanio", "aliases": [], "note": "Friend to Antonio and Bassanio" },
-    { "id": "bassanio", "name": "Bassanio", "aliases": [], "note": "Antonio's kinsman and friend; indebted, and in suit of Portia at Belmont" },
-    { "id": "lorenzo", "name": "Lorenzo", "aliases": [], "note": "Friend to Antonio and Bassanio" },
-    { "id": "gratiano", "name": "Gratiano", "aliases": [], "note": "Friend to Antonio and Bassanio; a great talker" },
-    { "id": "portia", "name": "Portia", "aliases": [], "note": "A rich heiress of Belmont, bound by her dead father's casket lottery" },
-    { "id": "nerissa", "name": "Nerissa", "aliases": [], "note": "Portia's waiting-woman" },
-    { "id": "montferrat", "name": "Marquis of Montferrat", "aliases": [], "note": "Recalled as Bassanio's companion on an earlier visit to Belmont; not yet seen" },
-    { "id": "morocco", "name": "Prince of Morocco", "aliases": [], "note": "Suitor to Portia; his forerunner announces he arrives tonight" },
-    { "id": "shylock", "name": "Shylock", "aliases": [], "note": "A rich Jew of Venice; moneylender with an ancient grudge against Antonio" }
+    {
+      "id": "antonio",
+      "name": "Antonio",
+      "aliases": [],
+      "note": "A merchant of Venice; his fortunes are all at sea"
+    },
+    {
+      "id": "salarino",
+      "name": "Salarino",
+      "aliases": [],
+      "note": "Friend to Antonio and Bassanio"
+    },
+    {
+      "id": "solanio",
+      "name": "Solanio",
+      "aliases": [],
+      "note": "Friend to Antonio and Bassanio"
+    },
+    {
+      "id": "bassanio",
+      "name": "Bassanio",
+      "aliases": [],
+      "note": "Antonio's kinsman and friend; indebted, and in suit of Portia at Belmont"
+    },
+    {
+      "id": "lorenzo",
+      "name": "Lorenzo",
+      "aliases": [],
+      "note": "Friend to Antonio and Bassanio"
+    },
+    {
+      "id": "gratiano",
+      "name": "Gratiano",
+      "aliases": [],
+      "note": "Friend to Antonio and Bassanio; a great talker"
+    },
+    {
+      "id": "portia",
+      "name": "Portia",
+      "aliases": [],
+      "note": "A rich heiress of Belmont, bound by her dead father's casket lottery"
+    },
+    {
+      "id": "nerissa",
+      "name": "Nerissa",
+      "aliases": [],
+      "note": "Portia's waiting-woman"
+    },
+    {
+      "id": "montferrat",
+      "name": "Marquis of Montferrat",
+      "aliases": [],
+      "note": "Recalled as Bassanio's companion on an earlier visit to Belmont; not yet seen"
+    },
+    {
+      "id": "morocco",
+      "name": "Prince of Morocco",
+      "aliases": [],
+      "note": "Suitor to Portia; his forerunner announces he arrives tonight"
+    },
+    {
+      "id": "shylock",
+      "name": "Shylock",
+      "aliases": [],
+      "note": "A rich Jew of Venice; moneylender with an ancient grudge against Antonio"
+    },
+    {
+      "id": "launcelet",
+      "name": "Launcelet Gobbo",
+      "aliases": [],
+      "note": "Shylock's clown; leaves the Jew's service for Bassanio's finer livery"
+    },
+    {
+      "id": "old-gobbo",
+      "name": "Old Gobbo",
+      "aliases": [],
+      "note": "Launcelet's sand-blind father, with a dish of doves"
+    },
+    {
+      "id": "leonardo",
+      "name": "Leonardo",
+      "aliases": [],
+      "note": "Servant to Bassanio"
+    },
+    {
+      "id": "jessica",
+      "name": "Jessica",
+      "aliases": [],
+      "note": "Daughter to Shylock; half ashamed to be his child, in love with Lorenzo"
+    },
+    {
+      "id": "arragon",
+      "name": "Prince of Arragon",
+      "aliases": [],
+      "note": "Suitor to Portia; will not jump with common spirits"
+    }
   ]
 }
