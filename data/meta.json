@@ -8,7 +8,11 @@
   "axis": {
     "kind": "seq",
     "unit": "act.scene with fractional increments within a scene",
-    "label_examples": ["I.i", "II.vii", "IV.i"]
+    "label_examples": [
+      "I.i",
+      "II.vii",
+      "IV.i"
+    ]
   },
-  "max_revealed_seq": 0
+  "max_revealed_seq": 3.2
 }
