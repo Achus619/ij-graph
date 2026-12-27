@@ -1,0 +1,103 @@
+name: build-baseline-blood
+
+# Builds a baseline (no-AVX2) Blood 0.0.25 compiler + sealed std-store for the
+# Sandy Bridge host this project lives on. The official anomalyco/blood release
+# targets x86-64-v3 only; this self-build uses their documented BLOOD_CPU=x86-64
+# knob (see anomalyco/blood docs/windows-bootstrap.md) with the official v0.0.25
+# binary as the seed, on a GitHub-hosted runner (which has AVX2).
+#
+# Trigger manually: Actions tab -> Run workflow. Publishes a curl-able Release
+# asset: blood-0.0.25-linux-x86_64-baseline.tar.gz
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:22.04   # glibc 2.35 = the floor of the target host
+    steps:
+      - name: Install toolchain (clang-19, gh, git, binutils)
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euxo pipefail
+          apt-get update -y
+          apt-get install -y curl wget gnupg git binutils file tar gzip ca-certificates
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/jammy/ llvm-toolchain-jammy-19 main" \
+            > /etc/apt/sources.list.d/llvm19.list
+          curl -fsSL https://cli.github.com/www/github-cli.gpg | gpg --dearmor -o /usr/share/keyrings/github-cli.gpg
+          echo "deb [signed-by=/usr/share/keyrings/github-cli.gpg] https://cli.github.com/apt stable main" \
+            > /etc/apt/sources.list.d/github-cli.list
+          apt-get update -y
+          apt-get install -y clang-19 lld-19 gh
+          ln -sf /usr/lib/llvm-19/bin/clang-19 /usr/local/bin/clang
+          ln -sf /usr/lib/llvm-19/bin/ld.lld-19 /usr/local/bin/ld.lld
+          clang --version | head -1
+
+      - name: Seed: official Blood 0.0.25 (verified)
+        run: |
+          set -euxo pipefail
+          mkdir -p /opt/blood-seed
+          base=https://github.com/anomalyco/blood/releases/download/v0.0.25
+          curl -fsSL -o /tmp/blood.tar.gz "$base/blood-0.0.25-linux-x86_64.tar.gz"
+          curl -fsSL -o /tmp/SHA256SUMS.txt "$base/SHA256SUMS.txt"
+          grep "  blood-0.0.25-linux-x86_64.tar.gz$" /tmp/SHA256SUMS.txt | sha256sum -c -
+          tar xzf /tmp/blood.tar.gz -C /opt/blood-seed
+          /opt/blood-seed/blood --version
+
+      - name: Clone anomalyco/blood at v0.0.25
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v0.0.25 https://github.com/anomalyco/blood /src/blood
+
+      - name: Build baseline compiler (BLOOD_CPU=x86-64)
+        run: |
+          set -euxo pipefail
+          mkdir -p /work/db /work/db2 /work/out /work/pkg
+          export PATH=/opt/blood-seed:$PATH
+          cd /src/blood
+          blood load --stage-only .
+          BLOOD_CPU=x86-64 blood --db /work/db build blood.drive.main -o /work/out/blood
+          /work/out/blood --version
+
+      - name: Build sealed std-store with the new compiler
+        run: |
+          set -euxo pipefail
+          cd /src/blood
+          BLOOD_CPU=x86-64 /work/out/blood --db /work/db2 build --std-store /work/out/std-store
+          test -s /work/out/std-store/sysroot.k2
+
+      - name: Assemble archive (installer-compatible layout)
+        run: |
+          set -euxo pipefail
+          cp -R /opt/blood-seed/share /work/out/share
+          cp /src/blood/LICENSE /src/blood/README.md /src/blood/THIRD-PARTY-NOTICES.md /src/blood/UNICODE-LICENSE.txt /work/out/
+          chmod -R u+rwX,go+rX,go-w /work/out/std-store
+          tar czf /work/pkg/blood-0.0.25-linux-x86_64.tar.gz -C /work/out \
+            blood std-store share LICENSE README.md THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt
+          (cd /work/pkg && sha256sum blood-0.0.25-linux-x86_64.tar.gz > SHA256SUMS.txt)
+          ls -la /work/pkg/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blood-baseline-0.0.25
+          path: /work/pkg/
+
+      - name: Publish curl-able release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          gh release create blood-baseline-0.0.25 --target "$GITHUB_SHA" \
+            -t "Blood 0.0.25 baseline (x86-64, no AVX2)" \
+            -n "Self-built with BLOOD_CPU=x86_64 from the v0.0.25 tag, seeded by the official release. Personal toolchain; not an official Anomaly build." \
+            || true
+          gh release upload blood-baseline-0.0.25 \
+            /work/pkg/blood-0.0.25-linux-x86_64.tar.gz /work/pkg/SHA256SUMS.txt --clobber
