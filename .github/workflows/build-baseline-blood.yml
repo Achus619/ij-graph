@@ -6,7 +6,7 @@ name: build-baseline-blood
 # knob (see anomalyco/blood docs/windows-bootstrap.md) with the official v0.0.25
 # binary as the seed, on a GitHub-hosted runner (which has AVX2).
 #
-# Trigger manually: Actions tab -> Run workflow. Publishes a curl-able Release
+# Self-triggers on push of this file. Publishes a curl-able Release
 # asset: blood-0.0.25-linux-x86_64-baseline.tar.gz
 
 on:
@@ -45,7 +45,7 @@ jobs:
           ln -sf /usr/lib/llvm-19/bin/ld.lld-19 /usr/local/bin/ld.lld
           clang --version | head -1
 
-      - name: Seed: official Blood 0.0.25 (verified)
+      - name: "Seed: official Blood 0.0.25 (verified)"
         run: |
           set -euxo pipefail
           mkdir -p /opt/blood-seed
