@@ -103,9 +103,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euxo pipefail
-          gh release create blood-baseline-0.0.25 --target "$GITHUB_SHA" \
+          gh release create blood-baseline-0.0.25 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             -t "Blood 0.0.25 baseline (x86-64, no AVX2)" \
             -n "Self-built with BLOOD_CPU=x86_64 from the v0.0.25 tag, seeded by the official release. Personal toolchain; not an official Anomaly build." \
             || true
-          gh release upload blood-baseline-0.0.25 \
+          gh release upload blood-baseline-0.0.25 --repo "$GITHUB_REPOSITORY" \
             /work/pkg/blood-0.0.25-linux-x86_64.tar.gz /work/pkg/SHA256SUMS.txt --clobber
