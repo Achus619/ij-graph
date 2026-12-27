@@ -56,6 +56,7 @@ cp "$view" "$stage/pkg/preview/view.blood"
 
 cp "$repo/pkg/ui/web/js/"{abi.js,trap.js,host.js,window.js,render.js,editor.js} "$stage/surface.wasm" "$out/"
 cp "$repo/pkg/ui/linux/shaders.wgsl.inc" "$out/ui.wgsl"
+cp "$view" "$out/view.txt"
 sed -e '/data-example/d' -e 's/data-height="[0-9]*"/data-height="640"/' \
     "$here/web/index.html" > "$out/index.html"
 echo ""
