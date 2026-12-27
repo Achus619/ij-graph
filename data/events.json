@@ -611,6 +611,127 @@
         "nerissa"
       ],
       "description": "Gratiano delivers the ring; Nerissa, aside, plots to get her husband's ring likewise; Portia: 'we'll outface them, and outswear them too'"
+    },
+    {
+      "id": "mov-e0052",
+      "seq": 20.0,
+      "label": "V.i",
+      "kind": "scene",
+      "characters": [
+        "lorenzo",
+        "jessica"
+      ],
+      "description": "In the moonlit avenue at Belmont, Lorenzo and Jessica out-night each other - Troilus, Thisbe, Dido, Medea - and the music of the spheres stills the muddy vesture of decay"
+    },
+    {
+      "id": "mov-e0053",
+      "seq": 20.1,
+      "label": "V.i",
+      "kind": "report",
+      "characters": [
+        "lorenzo",
+        "jessica",
+        "stephano",
+        "portia"
+      ],
+      "description": "Stephano brings word his mistress Portia will be at Belmont before break of day, straying about by holy crosses and praying for happy wedlock hours"
+    },
+    {
+      "id": "mov-e0054",
+      "seq": 20.2,
+      "label": "V.i",
+      "kind": "report",
+      "characters": [
+        "lorenzo",
+        "launcelet",
+        "bassanio"
+      ],
+      "description": "Launcelet holloas sola! through the night - a post come from his master with his horn full of good news; Bassanio will be here ere morning"
+    },
+    {
+      "id": "mov-e0055",
+      "seq": 20.3,
+      "label": "V.i",
+      "kind": "scene",
+      "characters": [
+        "portia",
+        "nerissa",
+        "lorenzo",
+        "jessica"
+      ],
+      "description": "Portia and Nerissa slip home before their husbands; welcome, and orders: take no note at all of our being absent hence"
+    },
+    {
+      "id": "mov-e0056",
+      "seq": 20.4,
+      "label": "V.i",
+      "kind": "scene",
+      "characters": [
+        "bassanio",
+        "portia",
+        "antonio"
+      ],
+      "description": "Bassanio arrives with Antonio - 'this is the man... to whom I am so infinitely bound' - and Portia welcomes him to their house"
+    },
+    {
+      "id": "mov-e0057",
+      "seq": 20.5,
+      "label": "V.i",
+      "kind": "scene",
+      "characters": [
+        "gratiano",
+        "nerissa"
+      ],
+      "description": "The ring quarrel breaks out at once: Gratiano gave it to the judge's clerk, a prating boy that begg'd it as a fee"
+    },
+    {
+      "id": "mov-e0058",
+      "seq": 20.6,
+      "label": "V.i",
+      "kind": "scene",
+      "characters": [
+        "portia",
+        "bassanio",
+        "antonio"
+      ],
+      "description": "Escalated: ne'er come in your bed until I see the ring; the unhappy Antonio offers his soul as surety, and Portia has him hand Bassanio the ring - 'By heaven, it is the same I gave the doctor!'"
+    },
+    {
+      "id": "mov-e0059",
+      "seq": 20.7,
+      "label": "V.i",
+      "kind": "scene",
+      "characters": [
+        "portia",
+        "nerissa",
+        "bassanio",
+        "gratiano"
+      ],
+      "description": "The reveal, by letter from Padua from Bellario: Portia was the doctor, Nerissa her clerk - 'by this ring, the doctor lay with me'"
+    },
+    {
+      "id": "mov-e0060",
+      "seq": 20.8,
+      "label": "V.i",
+      "kind": "report",
+      "characters": [
+        "portia",
+        "antonio"
+      ],
+      "description": "Better news in store: unseal this letter - three of Antonio's argosies are richly come to harbour suddenly"
+    },
+    {
+      "id": "mov-e0061",
+      "seq": 20.9,
+      "label": "V.i",
+      "kind": "correspondence",
+      "characters": [
+        "nerissa",
+        "lorenzo",
+        "jessica",
+        "shylock"
+      ],
+      "description": "Nerissa gives Lorenzo and Jessica, from the rich Jew, a special deed of gift after his death of all he dies possess'd of; let us go in, and charge us there upon inter'gatories"
     }
   ]
 }

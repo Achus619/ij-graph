@@ -133,6 +133,12 @@
       "name": "The Duke of Venice",
       "aliases": [],
       "note": "Cannot deny the course of law, for the commodity that strangers have in Venice"
+    },
+    {
+      "id": "stephano",
+      "name": "Stephano",
+      "aliases": [],
+      "note": "Portia's servant; brings word of her homecoming from the holy crosses"
     }
   ]
 }
