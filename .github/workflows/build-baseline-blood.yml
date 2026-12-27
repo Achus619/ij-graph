@@ -10,6 +10,11 @@ name: build-baseline-blood
 # asset: blood-0.0.25-linux-x86_64-baseline.tar.gz
 
 on:
+  # Self-trigger when this workflow file itself arrives or changes (first push
+  # starts the build; later data-only pushes do not re-run it).
+  push:
+    paths:
+      - '.github/workflows/build-baseline-blood.yml'
   workflow_dispatch:
 
 permissions:
