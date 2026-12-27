@@ -4,73 +4,108 @@
       "id": "mov-e0001",
       "seq": 1.0,
       "label": "I.i",
-      "type": "scene",
-      "characters": ["antonio", "salarino", "solanio"],
-      "description": "Antonio's friends debate the cause of his sadness; his fortunes are all at sea in argosies abroad"
+      "characters": [
+        "antonio",
+        "salarino",
+        "solanio"
+      ],
+      "description": "Antonio's friends debate the cause of his sadness; his fortunes are all at sea in argosies abroad",
+      "kind": "scene"
     },
     {
       "id": "mov-e0002",
       "seq": 1.1,
       "label": "I.i",
-      "type": "scene",
-      "characters": ["antonio", "bassanio", "lorenzo", "gratiano"],
-      "description": "Lorenzo and Gratiano join Antonio and Bassanio; Gratiano chides Antonio's melancholy; all agree to meet at dinner"
+      "characters": [
+        "antonio",
+        "bassanio",
+        "lorenzo",
+        "gratiano"
+      ],
+      "description": "Lorenzo and Gratiano join Antonio and Bassanio; Gratiano chides Antonio's melancholy; all agree to meet at dinner",
+      "kind": "scene"
     },
     {
       "id": "mov-e0003",
       "seq": 1.2,
       "label": "I.i",
-      "type": "pact",
-      "characters": ["antonio", "bassanio"],
-      "description": "Bassanio confesses his debts and his suit of Portia at Belmont; Antonio pledges his credit in Venice to furnish him"
+      "characters": [
+        "antonio",
+        "bassanio"
+      ],
+      "description": "Bassanio confesses his debts and his suit of Portia at Belmont; Antonio pledges his credit in Venice to furnish him",
+      "kind": "pact"
     },
     {
       "id": "mov-e0004",
       "seq": 2.0,
       "label": "I.ii",
-      "type": "scene",
-      "characters": ["portia", "nerissa"],
-      "description": "Portia and Nerissa discuss her dead father's casket lottery and mock the train of princely suitors"
+      "characters": [
+        "portia",
+        "nerissa"
+      ],
+      "description": "Portia and Nerissa discuss her dead father's casket lottery and mock the train of princely suitors",
+      "kind": "scene"
     },
     {
       "id": "mov-e0005",
       "seq": 2.1,
       "label": "I.ii",
-      "type": "recollection",
-      "characters": ["portia", "nerissa", "bassanio", "montferrat"],
-      "description": "Nerissa recalls the Venetian scholar and soldier Bassanio visiting Belmont with the Marquis of Montferrat; Portia remembers him well"
+      "characters": [
+        "portia",
+        "nerissa",
+        "bassanio",
+        "montferrat"
+      ],
+      "description": "Nerissa recalls the Venetian scholar and soldier Bassanio visiting Belmont with the Marquis of Montferrat; Portia remembers him well",
+      "kind": "recollection"
     },
     {
       "id": "mov-e0006",
       "seq": 2.2,
       "label": "I.ii",
-      "type": "report",
-      "characters": ["portia", "nerissa", "morocco"],
-      "description": "A servingman reports the four strangers' departure and the Prince of Morocco's arrival tonight"
+      "characters": [
+        "portia",
+        "nerissa",
+        "morocco"
+      ],
+      "description": "A servingman reports the four strangers' departure and the Prince of Morocco's arrival tonight",
+      "kind": "report"
     },
     {
       "id": "mov-e0007",
       "seq": 3.0,
       "label": "I.iii",
-      "type": "pact",
-      "characters": ["bassanio", "shylock"],
-      "description": "Bassanio negotiates a loan of three thousand ducats for three months, with Antonio to be bound"
+      "characters": [
+        "bassanio",
+        "shylock"
+      ],
+      "description": "Bassanio negotiates a loan of three thousand ducats for three months, with Antonio to be bound",
+      "kind": "pact"
     },
     {
       "id": "mov-e0008",
       "seq": 3.1,
       "label": "I.iii",
-      "type": "scene",
-      "characters": ["antonio", "shylock", "bassanio"],
-      "description": "Antonio enters; Shylock, aside, vows his ancient grudge; they rehearse their mutual injuries from the Rialto"
+      "characters": [
+        "antonio",
+        "shylock",
+        "bassanio"
+      ],
+      "description": "Antonio enters; Shylock, aside, vows his ancient grudge; they rehearse their mutual injuries from the Rialto",
+      "kind": "scene"
     },
     {
       "id": "mov-e0009",
       "seq": 3.2,
       "label": "I.iii",
-      "type": "pact",
-      "characters": ["antonio", "shylock", "bassanio"],
-      "description": "Shylock offers the loan gratis on a merry bond — a pound of Antonio's fair flesh on forfeit; Antonio seals to it and they go to the notary"
+      "characters": [
+        "antonio",
+        "shylock",
+        "bassanio"
+      ],
+      "description": "Shylock offers the loan gratis on a merry bond — a pound of Antonio's fair flesh on forfeit; Antonio seals to it and they go to the notary",
+      "kind": "pact"
     }
   ]
 }

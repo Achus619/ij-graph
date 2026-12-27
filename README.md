@@ -33,7 +33,7 @@ An event is a first-class record (not a pairwise edge):
   "id": "mov-e0001",
   "seq": 1.0,
   "label": "I.i",
-  "type": "scene",
+  "kind": "scene",
   "characters": ["antonio", "salerio", "solanio"],
   "description": "Antonio, Salerio and Solanio discuss his melancholy"
 }
@@ -43,7 +43,7 @@ An event is a first-class record (not a pairwise edge):
   with fractional increments for events within a scene. For Infinite Jest:
   the page (with fractional increments for multiple events per page).
 - `label` — human display for the position (`"I.i"`, `"III.ii"`, `"p. 34"`).
-- `type` — `scene`, `call`, `game`, `correspondence`, `recollection`,
+- `kind` — `scene`, `call`, `game`, `correspondence`, `recollection`,
   `trial`, `disguise` … free but kept small.
 - Endnote events (Infinite Jest only): logged at the *referencing* page
   with `"endnote": true`; an endnote is in scope only if its reference

@@ -23,7 +23,11 @@ out="$here/out"
 [ -x "$blood" ] || { echo "no blood binary at $blood (set BLOOD=...)" >&2; exit 1; }
 [ -d "$repo" ] || { echo "no Blood checkout at $repo (set BLOOD_REPO=...)" >&2; exit 1; }
 [ -f "$view" ] || { echo "no view file at $view" >&2; exit 1; }
-[ -f "$repo/tools/ui-preview/frame.blood" ] || { echo "$repo is missing tools/ui-preview; BLOOD_REPO wrong?" >&2; exit 1; }
+[ -f "$repo/tools/ui-preview/package.blood" ] || { echo "$repo is missing tools/ui-preview; BLOOD_REPO wrong?" >&2; exit 1; }
+
+# Regenerate app/src/data.blood from data/*.json (validation = protocol pass 1).
+ij="$(cd "$here/.." && pwd)"
+( cd "$ij" && BLOOD_CPU=x86-64 "$blood" run app/gen/main.blood )
 
 mkdir -p "$stage/pkg/preview" "$out"
 
@@ -42,10 +46,12 @@ printf 'Workspace { members: [%s, %s, %s] }\n' \
     '"pkg/ui/tokens", "pkg/ui/authority", "pkg/ui/doc", "pkg/ui/handoff", "pkg/ui/render_plan"' \
     '"pkg/ui/web", "pkg/preview"' > "$stage/workspace.blood"
 
-# The wasm surface exports (open_surface/step_surface/...) stay pinned to the
-# checkout's pkg/ui/web revision, so copy them at build time like ui-preview.
-cp "$repo/tools/ui-preview/"{frame,package}.blood "$stage/pkg/preview/"
-cp "$view" "$stage/pkg/preview/view.blood"
+# package.blood stays pinned to the checkout's pkg/ui/web revision; frame.blood
+# is ours (upstream's constructs the Model literally; we call Model.new()).
+cp "$repo/tools/ui-preview/package.blood" "$stage/pkg/preview/"
+cp "$here/web/frame.blood" "$stage/pkg/preview/"
+# All app sources: view.blood + generated data.blood (+ any future modules).
+cp "$here/src/"*.blood "$stage/pkg/preview/"
 
 (
     cd "$stage"

@@ -1,47 +1,232 @@
-/// Two preferences with distinct identities. The third control exchanges their
-/// positions, so a host that uses indices instead of IDs will misroute actions.
+/// ij-graph view: characters as nodes on a stable circle layout, shared
+/// events as edges whose weight (thickness/alpha) grows with the number of
+/// events revealed, scrubbed by a reading-position slider.
+///
+/// The dataset is embedded by app/src/data.blood (generated from data/*.json
+/// by app/gen/main.blood): EVENTS_JSON / CHARACTERS_JSON / MAX_SEQ.
 namespace preview
 
+@derive(std.Json)
+pub struct Event {
+    id: str
+    seq: f64
+    label: str
+    kind: str
+    characters: Vec<str>
+    description: str
+}
+
+@derive(std.Json)
+pub struct Character {
+    id: str
+    name: str
+    aliases: Vec<str>
+    note: str
+}
+
+/// Decoded dataset plus derived graph structure. Built once at surface open
+/// and kept in a `std.hot` box; `Model.graph` holds the handle.
+pub struct Graph {
+    events: Vec<Event>
+    characters: Vec<Character>
+    first_seq: Vec<f64>
+    char_seqs: Vec<Vec<f64>>
+    pairs: Map<u64, Vec<f64>>
+}
+
 @derive(Copy)
-enum Msg { Cleanup, Aliases, Reverse, Availability }
+pub enum Msg { Seek(f32) }
 
-struct Model {
-    cleanup: bool = true
-    aliases: bool = false
-    reversed: bool = false
-    disabled: bool = false
+pub struct Model {
+    seq: f64 = 1.0
+    graph: u64 = 0
 }
 
-fn aliases(s: Model, mut v: ui.View<Msg>) {
-    let st = if s.disabled { v.style(ui.Style { opacity: 0.45 }) } else { ui.StyleId.none() }
-    v.col("alias-row", ui.Box { style: st, h: .Fixed { pt: 42.0 } }, |mut v| {
-        if s.disabled {
-            v.describe(ui.DISABLED, "")
-        }
-        ui.kit.switch(mut v, "aliases", "Show aliases", s.aliases, Msg.Aliases, .Dark)
-    })
+/// frame.blood calls this at surface open (the Model must be constructible
+/// without arguments there, so heavy init lands here instead).
+pub fn Model.new() -> Model {
+    Model { seq: 1.0, graph: std.hot.box_new<Graph>(move build_graph()) }
 }
 
-/// Draws the switch demo view from `s`.
-pub fn draw(s: Model, mut v: ui.View<Msg>) {
-    v.key(.Char { ch: 'r' }, ui.Mods {}, Msg.Reverse)
-    v.key(.Char { ch: 'd' }, ui.Mods {}, Msg.Availability)
-    let st = v.style(ui.Style { pad: ui.Insets.xy(0.0, 4.0), snap_children: true })
-    v.col("general", ui.Box { style: st }, |mut v| {
-        if s.reversed { aliases(s, mut v) }
-        ui.kit.switch(mut v, "cleanup", "Clean up speech", s.cleanup, Msg.Cleanup, .Dark)
-        if !s.reversed { aliases(s, mut v) }
-        ui.kit.switch(mut v, "reorder", "Reverse rows", s.reversed, Msg.Reverse, .Dark)
-    })
-}
-
-/// Applies `change` to `s` and returns the command sink.
-pub fn on(mut s: Model, move change: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
-    match change {
-        Msg.Cleanup => s.cleanup = !s.cleanup
-        Msg.Aliases => s.aliases = !s.aliases
-        Msg.Reverse => s.reversed = !s.reversed
-        Msg.Availability => s.disabled = !s.disabled
+fn build_graph() -> Graph {
+    let events: Vec<Event> = std.json.decode<Vec<Event>>(EVENTS_JSON) ?? []
+    let characters: Vec<Character> = std.json.decode<Vec<Character>>(CHARACTERS_JSON) ?? []
+    let n = characters.len()
+    let first_seq: Vec<f64> = Vec.filled<f64>(n, 9999.0)
+    let char_seqs: Vec<Vec<f64>> = Vec.filled<Vec<f64>>(n, [])
+    let pairs: Map<u64, Vec<f64>> = Map.new<u64, Vec<f64>>()
+    let ix: Map<str, u64> = Map.new<str, u64>()
+    for i in 0..n {
+        ix.insert(characters[i].id.clone(), i)
     }
-    cmds
+    for e in events {
+        let idxs: Vec<u64> = []
+        for c in e.characters {
+            if ix.contains(c) {
+                let j = ix.get(c) ?? 0u64
+                idxs.push(j)
+                if e.seq < first_seq[j] { first_seq[j] = e.seq }
+                char_seqs[j].push(e.seq)
+            }
+        }
+        idxs.sort()
+        for a in 0..idxs.len() {
+            for b in (a + 1)..idxs.len() {
+                let key = (idxs[a] << 32) | idxs[b]
+                let seqs = pairs.remove(key) ?? []
+                seqs.push(e.seq)
+                pairs.insert(key, move seqs)
+            }
+        }
+    }
+    Graph {
+        events: move events
+        characters: move characters
+        first_seq: move first_seq
+        char_seqs: move char_seqs
+        pairs: move pairs
+    }
+}
+
+fn count_at(seqs: [f64], seq: f64) -> u64 {
+    let w: u64 = 0
+    for q in seqs {
+        if q <= seq { w += 1 }
+    }
+    w
+}
+
+/// Index of the last event at or before `seq`, if any.
+fn latest_event_ix(g: Graph, seq: f64) -> Option<u64> {
+    let last: Option<u64> = .None
+    for i in 0..g.events.len() {
+        if g.events[i].seq <= seq { last = .Some(i) }
+    }
+    last
+}
+
+const NODE_SEGS: u64 = 14
+
+/// Edges as quads (two triangles each) and nodes as discs (triangle fans),
+/// in local coordinates of the enclosing full-size stack. Takes the mesh
+/// buffer and returns it filled.
+fn push_mesh(g: Graph, seq: f64, px: [f64], py: [f64], move out: Vec<ui.engine.TriInst>) -> Vec<ui.engine.TriInst> {
+    let ink_edge = ui.Color.srgb(120u8, 160u8, 230u8, 1.0)
+    let ink_node = ui.Color.srgb(232u8, 184u8, 64u8, 1.0)
+    let keys = g.pairs.keys_view()
+    for k in keys {
+        let .Some(seqs) = g.pairs.lookup(k) else { continue }
+        let w = count_at(seqs.view_of(), seq)
+        if w == 0 { continue }
+        let i = k >> 32
+        let j = k & 0xFFFFFFFF
+        let dx = px[j] - px[i]
+        let dy = py[j] - py[i]
+        let len = std.f64.sqrt(dx * dx + dy * dy)
+        if len < 0.5 { continue }
+        let th = std.num.clamp<f64>(1.2 + 0.9 * w.to_f64(), 1.2, 7.0)
+        let nx = (-dy / len) * th
+        let ny = (dx / len) * th
+        let alpha = 0.3 + std.num.clamp<f64>(0.12 * w.to_f64(), 0.0, 0.55)
+        let ax = px[i].to_f32()
+        let ay = py[i].to_f32()
+        let bx = px[j].to_f32()
+        let by = py[j].to_f32()
+        let ox = nx.to_f32()
+        let oy = ny.to_f32()
+        out.push(ui.engine.tri_solid(ax - ox, ay - oy, bx - ox, by - oy, bx + ox, by + oy, ink_edge, alpha.to_f32(), ui.engine.NO_CLIP, 0u32))
+        out.push(ui.engine.tri_solid(ax - ox, ay - oy, bx + ox, by + oy, ax + ox, ay + oy, ink_edge, alpha.to_f32(), ui.engine.NO_CLIP, 0u32))
+    }
+    for i in 0..g.characters.len() {
+        if g.first_seq[i] > seq { continue }
+        let .Some(seqs) = g.char_seqs.get_view(i) else { continue }
+        let w = count_at(seqs.view_of(), seq)
+        let r = 9.0 + 1.6 * std.f64.sqrt(w.to_f64())
+        let cx = px[i].to_f32()
+        let cy = py[i].to_f32()
+        for k in 0..NODE_SEGS {
+            let a0 = (std.f64.PI * 2.0) * (k.to_f64() / NODE_SEGS.to_f64())
+            let a1 = (std.f64.PI * 2.0) * ((k + 1).to_f64() / NODE_SEGS.to_f64())
+            out.push(ui.engine.tri_solid(
+                cx, cy,
+                cx + (r * std.f64.cos(a0)).to_f32(), cy + (r * std.f64.sin(a0)).to_f32(),
+                cx + (r * std.f64.cos(a1)).to_f32(), cy + (r * std.f64.sin(a1)).to_f32(),
+                ink_node, 1.0, ui.engine.NO_CLIP, 0u32))
+        }
+    }
+    out
+}
+
+pub fn draw(s: Model, mut v: ui.View<Msg>) {
+    let .Some(g) = std.hot.try_box_take<Graph>(s.graph) else { return }
+    defer { std.hot.box_put<Graph>(s.graph, move g) }
+    let t = ui.Theme.dark()
+    let vp = v.vp()
+
+    // Stable circle layout over the field area (below header, above the bar).
+    let vw = vp.w.to_f64()
+    let vh = vp.h.to_f64()
+    let field_h = vh - 34.0 - 74.0
+    if field_h < 50.0 { return }
+    let cx = vw / 2.0
+    let cy = field_h / 2.0
+    let rad = std.num.clamp<f64>(std.f64.min(vw, field_h) / 2.0 - 46.0, 40.0, 400.0)
+    let n = g.characters.len()
+    let px: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let py: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    for i in 0..n {
+        let a = -std.f64.PI / 2.0 + (std.f64.PI * 2.0) * (i.to_f64() / n.to_f64())
+        px[i] = cx + rad * std.f64.cos(a)
+        py[i] = cy + rad * std.f64.sin(a)
+    }
+
+    // Stats for the header.
+    let shown: u64 = 0
+    for i in 0..n {
+        if g.first_seq[i] <= s.seq { shown += 1 }
+    }
+    let revealed: u64 = 0
+    for e in g.events {
+        if e.seq <= s.seq { revealed += 1 }
+    }
+
+    let root_st = v.style(ui.Style { bg: .Some(t.bg) })
+    v.col("root", ui.Box { h: .Fill, style: root_st }) { mut v =>
+        v.row("head", ui.Box { h: .Fixed(34.0), align: .Center, gap: 10.0, pad: ui.Insets.xy(14.0, 8.0) }) { mut v =>
+            v.text("title", "THE MERCHANT OF VENICE — character web", v.style(ui.Style { font: ui.Font { scale: 1.1 } }))
+            v.space()
+            v.text("stats", "${shown}/${N_CHARACTERS} characters · ${revealed}/${N_EVENTS} events", ui.StyleId.none())
+        }
+        v.stack("field", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+            let mesh = push_mesh(g, s.seq, px.view_of(), py.view_of(), Vec.with_capacity<ui.engine.TriInst>(1024))
+            v.tris(mesh.view_of())
+            // Labels: one overlay child per revealed character, padded to its
+            // node position, with a centered fixed-width label box inside.
+            for i in 0..n {
+                if g.first_seq[i] > s.seq { continue }
+                v.col_ix(i, ui.Box { w: .Fill, h: .Fill, pad: ui.Insets.xy((px[i] - 70.0).to_f32(), (py[i] + 14.0).to_f32()) }) { mut v =>
+                    v.col("label", ui.Box { w: .Fixed { pt: 140.0 }, h: .Fixed { pt: 18.0 }, align: .Center }) { mut v =>
+                        v.label(g.characters[i].name)
+                    }
+                }
+            }
+        }
+        v.row("bar", ui.Box { h: .Fixed(74.0), align: .Center, gap: 14.0, pad: ui.Insets.xy(14.0, 10.0), style: v.style(ui.Style { bg: .Some(t.surface) }) }) { mut v =>
+            ui.kit.slider(mut v, "seek", "Reading position", s.seq.to_f32(),
+                ui.kit.SliderSpec { min: 1.0, max: MAX_SEQ.to_f32(), step: 0.05, width: vp.w - 320.0 }, .Dark,
+                { p => Msg.Seek(p) })
+            let pos = match latest_event_ix(g, s.seq) {
+                .Some(ix) => "${g.events[ix].label} · ${g.events[ix].kind} · ${g.events[ix].description}"
+                .None => "—"
+            }
+            v.text("now", pos, ui.StyleId.none())
+        }
+    }
+}
+
+pub fn on(mut s: Model, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    match msg {
+        .Seek(p) => s.seq = std.num.clamp<f64>(p.to_f64(), 1.0, MAX_SEQ)
+    }
+    move cmds
 }
