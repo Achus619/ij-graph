@@ -1,0 +1,14 @@
+{
+  "source": {
+    "title": "The Merchant of Venice",
+    "author": "William Shakespeare",
+    "gutenberg_id": 1515,
+    "file": "book/merchant-of-venice-gutenberg-1515.txt"
+  },
+  "axis": {
+    "kind": "seq",
+    "unit": "act.scene with fractional increments within a scene",
+    "label_examples": ["I.i", "II.vii", "IV.i"]
+  },
+  "max_revealed_seq": 0
+}

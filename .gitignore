@@ -1,0 +1,14 @@
+# Source texts that are not ours to redistribute
+book/*.pdf
+
+# Blood build/cache artifacts
+.blood/
+target/
+dist/
+*.wasm
+app/out/
+
+# Editors
+.idea/
+.vscode/
+*.swp
