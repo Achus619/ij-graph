@@ -37,6 +37,7 @@ pub struct Graph {
 @derive(Copy)
 pub enum Msg { Seek(f32) }
 
+@derive(Copy)
 pub struct Model {
     seq: f64 = 1.0
     graph: u64 = 0
@@ -163,13 +164,15 @@ pub fn draw(s: Model, mut v: ui.View<Msg>) {
     let t = ui.Theme.dark()
     let vp = v.vp()
 
-    // Stable circle layout over the field area (below header, above the bar).
+    // Stable circle layout over the field area (below header, above the bar),
+    // in WINDOW coordinates: the mesh attaches to the root box (origin 0,0),
+    // matching the 2D fallback's absolute-space tri pass.
     let vw = vp.w.to_f64()
     let vh = vp.h.to_f64()
     let field_h = vh - 34.0 - 74.0
     if field_h < 50.0 { return }
     let cx = vw / 2.0
-    let cy = field_h / 2.0
+    let cy = 34.0 + field_h / 2.0
     let rad = std.num.clamp<f64>(std.f64.min(vw, field_h) / 2.0 - 46.0, 40.0, 400.0)
     let n = g.characters.len()
     let px: Vec<f64> = Vec.filled<f64>(n, 0.0)
@@ -192,19 +195,22 @@ pub fn draw(s: Model, mut v: ui.View<Msg>) {
 
     let root_st = v.style(ui.Style { bg: .Some(t.bg) })
     v.col("root", ui.Box { h: .Fill, style: root_st }) { mut v =>
+        // The mesh attaches to the root box: its local space is the window,
+        // which is what the 2D fallback's tri pass assumes. Engine band order
+        // (quad -> tri -> glyph) keeps it under the labels.
+        let mesh = push_mesh(g, s.seq, px.view_of(), py.view_of(), Vec.with_capacity<ui.engine.TriInst>(1024))
+        v.tris(mesh.view_of())
         v.row("head", ui.Box { h: .Fixed(34.0), align: .Center, gap: 10.0, pad: ui.Insets.xy(14.0, 8.0) }) { mut v =>
             v.text("title", "THE MERCHANT OF VENICE — character web", v.style(ui.Style { font: ui.Font { scale: 1.1 } }))
             v.space()
             v.text("stats", "${shown}/${N_CHARACTERS} characters · ${revealed}/${N_EVENTS} events", ui.StyleId.none())
         }
         v.stack("field", ui.Box { w: .Fill, h: .Fill }) { mut v =>
-            let mesh = push_mesh(g, s.seq, px.view_of(), py.view_of(), Vec.with_capacity<ui.engine.TriInst>(1024))
-            v.tris(mesh.view_of())
             // Labels: one overlay child per revealed character, padded to its
             // node position, with a centered fixed-width label box inside.
             for i in 0..n {
                 if g.first_seq[i] > s.seq { continue }
-                v.col_ix(i, ui.Box { w: .Fill, h: .Fill, pad: ui.Insets.xy((px[i] - 70.0).to_f32(), (py[i] + 14.0).to_f32()) }) { mut v =>
+                v.col_ix(i, ui.Box { w: .Fill, h: .Fill, pad: ui.Insets.xy((px[i] - 70.0).to_f32(), (py[i] - 20.0).to_f32()) }) { mut v =>
                     v.col("label", ui.Box { w: .Fixed { pt: 140.0 }, h: .Fixed { pt: 18.0 }, align: .Center }) { mut v =>
                         v.label(g.characters[i].name)
                     }

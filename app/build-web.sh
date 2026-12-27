@@ -61,6 +61,11 @@ cp "$here/src/"*.blood "$stage/pkg/preview/"
 )
 
 cp "$repo/pkg/ui/web/js/"{abi.js,trap.js,host.js,window.js,render.js,editor.js} "$stage/surface.wasm" "$out/"
+# Our vendored overrides: render.js gains a Canvas 2D tri pass, window.js a
+# `?canvas2d` test hook. Keep in sync with the checkout revision.
+if [[ -d "$here/web/js" ]]; then
+    cp "$here/web/js/"*.js "$out/"
+fi
 cp "$repo/pkg/ui/linux/shaders.wgsl.inc" "$out/ui.wgsl"
 cp "$view" "$out/view.txt"
 sed -e '/data-example/d' -e 's/data-height="[0-9]*"/data-height="640"/' \

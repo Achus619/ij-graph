@@ -1,0 +1,38 @@
+/// Headless check for the graph view: stepping without a message is a
+/// paint-only frame, so each step invalidates first (`w.pending =
+/// .Rebuild(.Msg)`), exactly like pkg/ui's own surface tri tests.
+namespace preview
+
+test "the mesh reveals progressively" {
+    let s = Model.new()
+    let w = ui.Scene.open<Msg>(64, 488.0, 640.0)
+    let sh = ui.FakeShell {}
+    let text = ui.OutlineText {}
+
+    w.pending = .Rebuild(.Msg)
+    let _ = w.step_with(s, mut sh, text, draw)
+    let at_start = w.slab.shown.tris.len()
+
+    let full = Model { seq: MAX_SEQ, ..s }
+    w.pending = .Rebuild(.Msg)
+    let _ = w.step_with(full, mut sh, text, draw)
+    let at_end = w.slab.shown.tris.len()
+
+    // At seq 1.0: three nodes x 14 segments + three pair-edges x 2 = 48.
+    assert at_start == 48
+    // At the end of the play: 23 node discs (322) + every pair-edge.
+    assert at_end > at_start
+    assert at_end >= 322
+}
+
+test "the web surface plane carries the mesh" {
+    let s = Model.new()
+    let surf = ui.web.Surface.open<Msg>(488.0, 640.0, false)
+    let header = surf.step_with(mut s, 1000000u64, 0u32, 0u32, 0, 0, draw, on)
+    let out = Vec.filled<ui.engine.TriInst>(512, ui.engine.tri_zero())
+    let got = surf.copy_tris(mut out.items.slice_mut(0, 512))
+    dbg(header.tris)
+    dbg(got)
+    assert header.tris > 0u32
+    assert got > 0u64
+}
