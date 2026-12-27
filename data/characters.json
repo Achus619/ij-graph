@@ -39,8 +39,10 @@
     {
       "id": "portia",
       "name": "Portia",
-      "aliases": [],
-      "note": "A rich heiress of Belmont, bound by her dead father's casket lottery"
+      "aliases": [
+        "Balthazar"
+      ],
+      "note": "A rich heiress of Belmont; in IV.i enters dressed like a doctor of laws, named Balthazar in Bellario's letter"
     },
     {
       "id": "nerissa",
@@ -125,6 +127,12 @@
       "name": "Balthazar",
       "aliases": [],
       "note": "Portia's servant, dispatched speedily to Padua"
+    },
+    {
+      "id": "duke",
+      "name": "The Duke of Venice",
+      "aliases": [],
+      "note": "Cannot deny the course of law, for the commodity that strangers have in Venice"
     }
   ]
 }

@@ -494,6 +494,123 @@
         "launcelet"
       ],
       "description": "Lorenzo, mock-jealous of Launcelet cornering his wife, sends him to dinner; Lorenzo and Jessica praise Lord Bassanio's wife at their table-talk"
+    },
+    {
+      "id": "mov-e0043",
+      "seq": 18.0,
+      "label": "IV.i",
+      "kind": "trial",
+      "characters": [
+        "duke",
+        "antonio",
+        "bassanio",
+        "gratiano",
+        "salerio",
+        "shylock"
+      ],
+      "description": "The court convenes over the forfeit bond; the Duke pleads, Shylock stands obdurate - an oath in heaven, six thousand refused - and Salarino announces a messenger with letters from Doctor Bellario, new come from Padua"
+    },
+    {
+      "id": "mov-e0044",
+      "seq": 18.1,
+      "label": "IV.i",
+      "kind": "correspondence",
+      "characters": [
+        "nerissa",
+        "bellario",
+        "duke"
+      ],
+      "description": "Nerissa, dressed like a lawyer's clerk, presents Bellario's letter: too sick to come, he commends a young doctor of Rome named Balthazar, furnished with his opinion"
+    },
+    {
+      "id": "mov-e0045",
+      "seq": 18.2,
+      "label": "IV.i",
+      "kind": "trial",
+      "characters": [
+        "portia",
+        "nerissa",
+        "duke",
+        "shylock",
+        "antonio",
+        "bassanio",
+        "gratiano"
+      ],
+      "description": "Portia, entered as the young doctor: the quality of mercy refused, the bond allowed, Antonio bares his bosom and takes leave of Bassanio - then 'this bond doth give thee here no jot of blood', and the alien statute: half his goods to the state, half to Antonio, his life at the Duke's mercy"
+    },
+    {
+      "id": "mov-e0046",
+      "seq": 18.3,
+      "label": "IV.i",
+      "kind": "pact",
+      "characters": [
+        "antonio",
+        "shylock",
+        "duke",
+        "lorenzo",
+        "jessica"
+      ],
+      "description": "The Duke pardons Shylock's life; Antonio quits the fine, holding his half in use for the gentleman that stole his daughter; Shylock presently to become a Christian and record a deed of gift of all he dies possessed of unto Lorenzo and Jessica: 'I am content'"
+    },
+    {
+      "id": "mov-e0047",
+      "seq": 18.4,
+      "label": "IV.i",
+      "kind": "scene",
+      "characters": [
+        "duke",
+        "portia"
+      ],
+      "description": "The Duke bids the young doctor home to dinner; Portia declines - she must away this night toward Padua"
+    },
+    {
+      "id": "mov-e0048",
+      "seq": 18.5,
+      "label": "IV.i",
+      "kind": "scene",
+      "characters": [
+        "portia",
+        "bassanio",
+        "antonio"
+      ],
+      "description": "Pressed for a remembrance, Portia takes Antonio's gloves and demands Bassanio's ring; he refuses - his wife made him vow - and Antonio bids him let him have it"
+    },
+    {
+      "id": "mov-e0049",
+      "seq": 18.6,
+      "label": "IV.i",
+      "kind": "correspondence",
+      "characters": [
+        "bassanio",
+        "gratiano",
+        "portia"
+      ],
+      "description": "Gratiano runs after the doctor and delivers the ring on Bassanio's behalf"
+    },
+    {
+      "id": "mov-e0050",
+      "seq": 19.0,
+      "label": "IV.ii",
+      "kind": "correspondence",
+      "characters": [
+        "portia",
+        "nerissa",
+        "shylock",
+        "lorenzo"
+      ],
+      "description": "Portia sends Nerissa with the deed of gift to Shylock's house for signing - 'this deed will be well welcome to Lorenzo' - to be home a day before their husbands"
+    },
+    {
+      "id": "mov-e0051",
+      "seq": 19.1,
+      "label": "IV.ii",
+      "kind": "scene",
+      "characters": [
+        "gratiano",
+        "portia",
+        "nerissa"
+      ],
+      "description": "Gratiano delivers the ring; Nerissa, aside, plots to get her husband's ring likewise; Portia: 'we'll outface them, and outswear them too'"
     }
   ]
 }
