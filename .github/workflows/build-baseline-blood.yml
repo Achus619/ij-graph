@@ -39,8 +39,8 @@ jobs:
           wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/jammy/ llvm-toolchain-jammy-19 main" \
             > /etc/apt/sources.list.d/llvm19.list
-          curl -fsSL https://cli.github.com/www/github-cli.gpg | gpg --dearmor -o /usr/share/keyrings/github-cli.gpg
-          echo "deb [signed-by=/usr/share/keyrings/github-cli.gpg] https://cli.github.com/apt stable main" \
+          curl -fsSL -o /usr/share/keyrings/githubcli-archive-keyring.gpg https://cli.github.com/packages/githubcli-archive-keyring.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
             > /etc/apt/sources.list.d/github-cli.list
           apt-get update -y
           apt-get install -y clang-19 lld-19 gh
