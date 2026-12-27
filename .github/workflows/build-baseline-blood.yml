@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ubuntu:22.04   # glibc 2.35 = the floor of the target host
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Install toolchain (clang-19, gh, git, binutils)
         env:
