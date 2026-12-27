@@ -95,6 +95,36 @@
       "name": "Prince of Arragon",
       "aliases": [],
       "note": "Suitor to Portia; will not jump with common spirits"
+    },
+    {
+      "id": "tubal",
+      "name": "Tubal",
+      "aliases": [],
+      "note": "A wealthy Hebrew of Shylock's tribe; his news-bringer from Genoa"
+    },
+    {
+      "id": "chus",
+      "name": "Chus",
+      "aliases": [],
+      "note": "Shylock's countryman, present when he swore by Antonio's flesh; not yet seen"
+    },
+    {
+      "id": "salerio",
+      "name": "Salerio",
+      "aliases": [],
+      "note": "A Venetian gentleman, messenger from Venice to Belmont (not Salarino, his namesake friend)"
+    },
+    {
+      "id": "bellario",
+      "name": "Doctor Bellario",
+      "aliases": [],
+      "note": "A doctor of law at Padua; Portia's cousin, by letter"
+    },
+    {
+      "id": "balthazar",
+      "name": "Balthazar",
+      "aliases": [],
+      "note": "Portia's servant, dispatched speedily to Padua"
     }
   ]
 }

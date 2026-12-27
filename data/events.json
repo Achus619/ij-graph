@@ -303,6 +303,197 @@
         "bassanio"
       ],
       "description": "A messenger announces a young Venetian, so likely an ambassador of love, come before his lord; Nerissa: 'Bassanio, Lord Love, if thy will it be!'"
+    },
+    {
+      "id": "mov-e0027",
+      "seq": 13.0,
+      "label": "III.i",
+      "kind": "scene",
+      "characters": [
+        "salarino",
+        "solanio",
+        "shylock"
+      ],
+      "description": "Rialto talk: Antonio's ship wracked on the Goodwins; Shylock rails over his daughter's flight - 'Hath not a Jew eyes?' - as a man from Antonio summons the two gentlemen to his house"
+    },
+    {
+      "id": "mov-e0028",
+      "seq": 13.1,
+      "label": "III.i",
+      "kind": "scene",
+      "characters": [
+        "shylock",
+        "tubal"
+      ],
+      "description": "Tubal, back from Genoa: no daughter found, fourscore ducats spent, Leah's turquoise traded for a monkey - and an argosy of Antonio's cast away coming from Tripolis; Shylock bids him fee an officer"
+    },
+    {
+      "id": "mov-e0029",
+      "seq": 14.0,
+      "label": "III.ii",
+      "kind": "game",
+      "characters": [
+        "portia",
+        "bassanio"
+      ],
+      "description": "Bassanio hazards the caskets; scorning gaudy gold and pale silver, he chooses lead and finds fair Portia's counterfeit within"
+    },
+    {
+      "id": "mov-e0030",
+      "seq": 14.1,
+      "label": "III.ii",
+      "kind": "pact",
+      "characters": [
+        "portia",
+        "bassanio"
+      ],
+      "description": "Portia gives Bassanio a ring: part from it, lose it, or give it away, and let it presage the ruin of your love; he vows when it parts from this finger, life parts with it"
+    },
+    {
+      "id": "mov-e0031",
+      "seq": 14.2,
+      "label": "III.ii",
+      "kind": "pact",
+      "characters": [
+        "bassanio",
+        "portia",
+        "gratiano",
+        "nerissa"
+      ],
+      "description": "Gratiano reveals he and Nerissa are likewise contracted - her promise won on condition Bassanio achieved her mistress"
+    },
+    {
+      "id": "mov-e0032",
+      "seq": 14.3,
+      "label": "III.ii",
+      "kind": "scene",
+      "characters": [
+        "bassanio",
+        "portia",
+        "gratiano",
+        "nerissa",
+        "lorenzo",
+        "jessica",
+        "salerio"
+      ],
+      "description": "Lorenzo, Jessica and Salerio arrive from Venice and are welcomed at Belmont; Salerio gives Bassanio a letter from Antonio"
+    },
+    {
+      "id": "mov-e0033",
+      "seq": 14.4,
+      "label": "III.ii",
+      "kind": "correspondence",
+      "characters": [
+        "antonio",
+        "bassanio"
+      ],
+      "description": "Antonio's letter: ships all miscarried, creditors cruel, the bond to the Jew forfeit - 'if I might but see you at my death'"
+    },
+    {
+      "id": "mov-e0034",
+      "seq": 14.5,
+      "label": "III.ii",
+      "kind": "report",
+      "characters": [
+        "salerio",
+        "antonio",
+        "shylock"
+      ],
+      "description": "Salerio's news: not one vessel escaped; Shylock will take no money - twenty merchants, the Duke himself and the magnificoes have all persuaded him in vain"
+    },
+    {
+      "id": "mov-e0035",
+      "seq": 14.6,
+      "label": "III.ii",
+      "kind": "recollection",
+      "characters": [
+        "jessica",
+        "shylock",
+        "tubal",
+        "chus"
+      ],
+      "description": "Jessica recalls her father swearing to Tubal and Chus he would rather have Antonio's flesh than twenty times the value of the sum"
+    },
+    {
+      "id": "mov-e0036",
+      "seq": 14.7,
+      "label": "III.ii",
+      "kind": "pact",
+      "characters": [
+        "portia",
+        "bassanio"
+      ],
+      "description": "Portia: pay him six thousand and deface the bond; first to church and call me wife, then away to Venice to your friend"
+    },
+    {
+      "id": "mov-e0037",
+      "seq": 15.0,
+      "label": "III.iii",
+      "kind": "scene",
+      "characters": [
+        "shylock",
+        "antonio",
+        "salarino"
+      ],
+      "description": "Antonio in the gaoler's keeping; Shylock will hear nothing - 'I'll have my bond'; Antonio: the Duke cannot deny the course of law; pray God Bassanio come to see me pay his debt"
+    },
+    {
+      "id": "mov-e0038",
+      "seq": 16.0,
+      "label": "III.iv",
+      "kind": "scene",
+      "characters": [
+        "portia",
+        "lorenzo",
+        "jessica"
+      ],
+      "description": "Portia commits the husbandry of her house to Lorenzo and Jessica till her lord's return, with a monastery for her cover story"
+    },
+    {
+      "id": "mov-e0039",
+      "seq": 16.1,
+      "label": "III.iv",
+      "kind": "pact",
+      "characters": [
+        "portia",
+        "balthazar",
+        "bellario"
+      ],
+      "description": "Balthazar is dispatched to Padua with a letter for Portia's cousin Doctor Bellario, to bring back what notes and garments he gives"
+    },
+    {
+      "id": "mov-e0040",
+      "seq": 16.2,
+      "label": "III.iv",
+      "kind": "pact",
+      "characters": [
+        "portia",
+        "nerissa"
+      ],
+      "description": "Portia unfolds her work in hand to Nerissa: accoutered like young men, they will see their husbands before they think of them"
+    },
+    {
+      "id": "mov-e0041",
+      "seq": 17.0,
+      "label": "III.v",
+      "kind": "scene",
+      "characters": [
+        "launcelet",
+        "jessica"
+      ],
+      "description": "Launcelet teases Jessica with damnation - the sins of the father - and the price of hogs if Christians multiply"
+    },
+    {
+      "id": "mov-e0042",
+      "seq": 17.1,
+      "label": "III.v",
+      "kind": "scene",
+      "characters": [
+        "lorenzo",
+        "jessica",
+        "launcelet"
+      ],
+      "description": "Lorenzo, mock-jealous of Launcelet cornering his wife, sends him to dinner; Lorenzo and Jessica praise Lord Bassanio's wife at their table-talk"
     }
   ]
 }
